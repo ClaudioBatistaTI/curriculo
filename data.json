@@ -1,0 +1,17 @@
+{
+  "nome": "Seu Nome",
+  "cargo": "Sua profissão",
+  "local": "Cidade, UF",
+  "resumo": "Escreva aqui um resumo curto sobre você: o que faz, em que é bom e o que procura.",
+  "email": "voce@email.com",
+  "telefone": "",
+  "linkedin": "",
+  "github": "",
+  "habilidades": "Habilidade 1, Habilidade 2, Habilidade 3",
+  "experiencias": [
+    { "titulo": "Cargo", "local": "Empresa", "periodo": "2023 – atual", "descricao": "O que você fez e quais resultados entregou." }
+  ],
+  "formacao": [
+    { "titulo": "Curso", "local": "Instituição", "periodo": "2019 – 2022", "descricao": "" }
+  ]
+}

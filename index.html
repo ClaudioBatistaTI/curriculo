@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Currículo</title>
+<meta name="description" content="Currículo profissional online.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F3F5F7;--surface:#FFFFFF;--ink:#17202B;--muted:#556170;--line:#D5DBE2;--accent:#1D5C7A;--focus:#E0A100;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#121820;--surface:#1A222C;--ink:#E8EDF2;--muted:#9AA7B5;--line:#2D3844;--accent:#7DBAD6;color-scheme:dark}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 "Source Sans 3",system-ui,sans-serif;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+.wrap{max-width:46rem;margin:0 auto;padding:0 1.25rem}
+a{color:var(--accent);text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:2px}
+.skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;background:var(--surface);padding:.5rem 1rem;z-index:9}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.1;margin:0}
+header.hero{padding:clamp(3rem,10vw,6rem) 0 2.5rem;border-bottom:1px solid var(--line)}
+h1{font-size:clamp(2.75rem,11vw,5.5rem);font-weight:700;letter-spacing:-.03em;overflow-wrap:anywhere}
+.cargo{font-size:clamp(1.15rem,3vw,1.4rem);color:var(--muted);margin:.75rem 0 0}
+.resumo{max-width:38rem;margin:1.5rem 0 0}
+.contatos{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;padding:0;margin:1.75rem 0 0;list-style:none}
+.contatos a{display:inline-block;padding:.35rem 0;min-height:44px;line-height:2}
+section{padding:2.5rem 0;border-bottom:1px solid var(--line)}
+h2{font-size:1.5rem;font-weight:500;margin-bottom:1.25rem}
+.item{display:grid;grid-template-columns:9rem 1fr;gap:.25rem 1.5rem;margin-bottom:1.5rem}
+.item:last-child{margin-bottom:0}
+.periodo{color:var(--muted);font-size:.95rem;padding-top:.15rem}
+h3{font-size:1.15rem;font-weight:500}
+.org{color:var(--muted);margin:.1rem 0 .4rem}
+.item p{margin:0}
+@media (max-width:560px){.item{grid-template-columns:1fr}.periodo{order:-1}}
+.tags{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;padding:0;margin:0}
+.tags li{border:1px solid var(--line);background:var(--surface);padding:.3rem .8rem;border-radius:999px}
+footer{padding:2rem 0 3rem;color:var(--muted);font-size:.95rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+button,.btn{font:600 1rem "Source Sans 3",sans-serif;min-height:44px;padding:.55rem 1.1rem;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.primary{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.link{background:none;border:0;padding:.5rem 0;color:var(--accent);text-decoration:underline}
+#admin{position:fixed;inset:0;background:var(--bg);overflow:auto;z-index:5;padding-bottom:6rem}
+#admin[hidden]{display:none}
+#admin h1{font-size:2rem;margin:2rem 0 .5rem}
+.dica{color:var(--muted);margin:0 0 1.5rem}
+fieldset{border:1px solid var(--line);border-radius:10px;padding:1rem 1.25rem 1.25rem;margin:0 0 1.25rem;background:var(--surface)}
+legend{font-weight:600;padding:0 .4rem}
+label{display:block;font-weight:600;font-size:.95rem;margin:.9rem 0 .3rem}
+input,textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:.6rem .75rem;min-height:44px}
+textarea{min-height:5.5rem;resize:vertical}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 1rem}
+@media (max-width:560px){.grid2{grid-template-columns:1fr}}
+.bloco{border-top:1px dashed var(--line);margin-top:1rem;padding-top:.25rem}
+.barra{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);padding:.75rem 1.25rem calc(.75rem + env(safe-area-inset-bottom,0))}
+.barra .wrap{display:flex;flex-wrap:wrap;gap:.5rem;padding:0}
+#status{margin:0;align-self:center;color:var(--muted)}
+</style>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+<main id="conteudo" class="wrap">
+  <header class="hero">
+    <h1 id="v-nome"></h1>
+    <p class="cargo" id="v-cargo"></p>
+    <p class="resumo" id="v-resumo"></p>
+    <ul class="contatos" id="v-contatos" aria-label="Contatos"></ul>
+  </header>
+  <section aria-labelledby="t-exp"><h2 id="t-exp">Experiência</h2><div id="v-exp"></div></section>
+  <section aria-labelledby="t-form"><h2 id="t-form">Formação</h2><div id="v-form"></div></section>
+  <section aria-labelledby="t-hab"><h2 id="t-hab">Habilidades</h2><ul class="tags" id="v-hab"></ul></section>
+  <footer><span id="v-local"></span><a class="link" href="#admin">Editar currículo</a></footer>
+</main>
+
+<div id="admin" role="dialog" aria-modal="true" aria-labelledby="a-titulo" hidden>
+  <form class="wrap" id="form" novalidate>
+    <h1 id="a-titulo">Editar currículo</h1>
+    <p class="dica">Salvar guarda uma prévia neste navegador. Para publicar, baixe o data.json e substitua o arquivo no repositório.</p>
+    <fieldset><legend>Dados principais</legend>
+      <label for="nome">Nome</label><input id="nome" name="nome" autocomplete="name" required>
+      <label for="cargo">Profissão</label><input id="cargo" name="cargo" autocomplete="organization-title">
+      <label for="local">Cidade</label><input id="local" name="local" autocomplete="address-level2">
+      <label for="resumo">Resumo</label><textarea id="resumo" name="resumo"></textarea>
+    </fieldset>
+    <fieldset><legend>Contatos</legend><div class="grid2">
+      <div><label for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="email"></div>
+      <div><label for="telefone">Telefone</label><input id="telefone" name="telefone" type="tel" autocomplete="tel"></div>
+      <div><label for="linkedin">LinkedIn (URL)</label><input id="linkedin" name="linkedin" type="url"></div>
+      <div><label for="github">GitHub (URL)</label><input id="github" name="github" type="url"></div>
+    </div></fieldset>
+    <fieldset id="f-experiencias"><legend>Experiência</legend><div class="lista"></div><button type="button" data-add="experiencias">Adicionar experiência</button></fieldset>
+    <fieldset id="f-formacao"><legend>Formação</legend><div class="lista"></div><button type="button" data-add="formacao">Adicionar formação</button></fieldset>
+    <fieldset><legend>Habilidades</legend>
+      <label for="habilidades">Separe por vírgulas</label><input id="habilidades" name="habilidades">
+    </fieldset>
+    <label for="importar">Importar data.json</label><input id="importar" type="file" accept="application/json">
+  </form>
+  <div class="barra"><div class="wrap">
+    <button class="primary" type="submit" form="form">Salvar</button>
+    <button type="button" id="baixar">Baixar data.json</button>
+    <button type="button" id="restaurar">Descartar prévia</button>
+    <button type="button" id="fechar">Fechar</button>
+    <p id="status" role="status" aria-live="polite"></p>
+  </div></div>
+</div>
+
+<script>
+const KEY='curriculo-previa';
+const PADRAO={nome:'Seu Nome',cargo:'',local:'',resumo:'',email:'',telefone:'',linkedin:'',github:'',habilidades:'',experiencias:[],formacao:[]};
+let dados=structuredClone(PADRAO);
+const $=s=>document.querySelector(s);
+const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const urlOk=u=>/^https?:\/\//i.test(u||'');
+
+function render(){
+  const d=dados;
+  document.title=d.nome+(d.cargo?' – '+d.cargo:'');
+  $('#v-nome').textContent=d.nome;
+  $('#v-cargo').textContent=d.cargo;
+  $('#v-resumo').textContent=d.resumo;
+  $('#v-local').textContent=d.local;
+  const c=[];
+  if(d.email)c.push(`<li><a href="mailto:${esc(d.email)}">${esc(d.email)}</a></li>`);
+  if(d.telefone)c.push(`<li><a href="tel:${esc(d.telefone.replace(/[^\d+]/g,''))}">${esc(d.telefone)}</a></li>`);
+  if(urlOk(d.linkedin))c.push(`<li><a href="${esc(d.linkedin)}" rel="me noopener" target="_blank">LinkedIn</a></li>`);
+  if(urlOk(d.github))c.push(`<li><a href="${esc(d.github)}" rel="me noopener" target="_blank">GitHub</a></li>`);
+  $('#v-contatos').innerHTML=c.join('');
+  const itens=l=>l.length?l.map(i=>`<article class="item"><div class="periodo">${esc(i.periodo)}</div><div><h3>${esc(i.titulo)}</h3><p class="org">${esc(i.local)}</p>${i.descricao?`<p>${esc(i.descricao)}</p>`:''}</div></article>`).join(''):'<p class="dica">Nada adicionado ainda.</p>';
+  $('#v-exp').innerHTML=itens(d.experiencias);
+  $('#v-form').innerHTML=itens(d.formacao);
+  $('#v-hab').innerHTML=d.habilidades.split(',').map(s=>s.trim()).filter(Boolean).map(s=>`<li>${esc(s)}</li>`).join('');
+}
+
+function bloco(tipo,i,n){
+  const id=`${tipo}-${n}`;
+  return `<div class="bloco" data-tipo="${tipo}"><div class="grid2">
+  <div><label for="${id}-t">Título</label><input id="${id}-t" data-k="titulo" value="${esc(i.titulo)}"></div>
+  <div><label for="${id}-l">${tipo==='formacao'?'Instituição':'Empresa'}</label><input id="${id}-l" data-k="local" value="${esc(i.local)}"></div>
+  <div><label for="${id}-p">Período</label><input id="${id}-p" data-k="periodo" value="${esc(i.periodo)}" placeholder="2022 – atual"></div></div>
+  <label for="${id}-d">Descrição</label><textarea id="${id}-d" data-k="descricao">${esc(i.descricao)}</textarea>
+  <button type="button" class="link" data-remove>Remover este item</button></div>`;
+}
+let seq=0;
+function preencher(){
+  const f=$('#form');
+  ['nome','cargo','local','resumo','email','telefone','linkedin','github','habilidades'].forEach(k=>f[k].value=dados[k]||'');
+  ['experiencias','formacao'].forEach(t=>$(`#f-${t} .lista`).innerHTML=dados[t].map(i=>bloco(t,i,seq++)).join(''));
+}
+function coletar(){
+  const f=$('#form'),d={};
+  ['nome','cargo','local','resumo','email','telefone','linkedin','github','habilidades'].forEach(k=>d[k]=f[k].value.trim());
+  ['experiencias','formacao'].forEach(t=>d[t]=[...document.querySelectorAll(`#f-${t} .bloco`)].map(b=>{const o={};b.querySelectorAll('[data-k]').forEach(e=>o[e.dataset.k]=e.value.trim());return o}).filter(o=>o.titulo||o.local));
+  return d;
+}
+const status=m=>$('#status').textContent=m;
+
+function rota(){
+  const aberto=location.hash==='#admin';
+  $('#admin').hidden=!aberto;
+  document.body.style.overflow=aberto?'hidden':'';
+  if(aberto){preencher();status('');$('#nome').focus()}
+}
+
+$('#form').addEventListener('submit',e=>{
+  e.preventDefault();
+  const d=coletar();
+  if(!d.nome){status('Preencha o nome para salvar.');$('#nome').focus();return}
+  dados=d;render();
+  try{localStorage.setItem(KEY,JSON.stringify(d));status('Prévia salva neste navegador.')}catch{status('Não foi possível salvar no navegador. Baixe o data.json.')}
+});
+$('#form').addEventListener('click',e=>{
+  const t=e.target;
+  if(t.dataset.add){const l=$(`#f-${t.dataset.add} .lista`);l.insertAdjacentHTML('beforeend',bloco(t.dataset.add,{},seq++));l.lastElementChild.querySelector('input').focus()}
+  if('remove' in t.dataset){t.closest('.bloco').remove();status('Item removido. Clique em Salvar para manter a mudança.')}
+});
+$('#baixar').addEventListener('click',()=>{
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(coletar(),null,2)],{type:'application/json'}));
+  a.download='data.json';a.click();URL.revokeObjectURL(a.href);
+  status('data.json baixado. Substitua o arquivo no repositório.');
+});
+$('#importar').addEventListener('change',async e=>{
+  try{dados={...PADRAO,...JSON.parse(await e.target.files[0].text())};preencher();render();status('Arquivo importado. Clique em Salvar para guardar a prévia.')}
+  catch{status('Arquivo inválido. Escolha um data.json gerado por esta página.')}
+});
+$('#restaurar').addEventListener('click',async()=>{try{localStorage.removeItem(KEY)}catch{}await carregar();preencher();status('Prévia descartada. Exibindo o data.json publicado.')});
+$('#fechar').addEventListener('click',()=>{history.pushState('',document.title,location.pathname);rota()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#admin').hidden)$('#fechar').click()});
+addEventListener('hashchange',rota);
+
+async function carregar(){
+  try{const r=await fetch('data.json',{cache:'no-store'});dados={...PADRAO,...await r.json()}}catch{dados=structuredClone(PADRAO)}
+  try{const p=localStorage.getItem(KEY);if(p)dados={...PADRAO,...JSON.parse(p)}}catch{}
+  render();
+}
+carregar().then(rota);
+</script>
+</body>
+</html>
